@@ -17,6 +17,7 @@ chores4irl's first commit `37cb116` (2026-07-03) was seeded from chores-reaper `
 - **F10 stable order:** retained. On phones the list stays put until midnight.
 - **F16 swipe threshold:** applies only to the *Settings › Chore swipe style › Android* mode.
 - **F11 undo / F12 redo:** folded in as features.
+- **Realtime push (Durable Objects) dropped:** F3's refresh on focus plus polling is sufficient. The former F18 ([#92](https://github.com/4IRL/chores4irl/issues/92)) is closed as not planned.
 - **Bugs B1–B4:** each gets its own issue and is fixed in turn, before features.
 - **Kiosk work:** the wall-display work (kiosk shell, screen blank, touch lock, how the Pi displays the app) is out of scope for this plan and tracked elsewhere.
 
@@ -47,9 +48,8 @@ Effort: S=1 · M=2 · L=3. The ID order is the implementation order. ★ marks t
 | F15 | `scrollbar-none` utility + hide native bars on modal cards | CR-F22 (subset) | C · List UX | S | — | [#89](https://github.com/4IRL/chores4irl/issues/89) |
 | F16 | Android swipe style: threshold as a fraction of bar width | CR-#23 (part) | C · List UX | S | — | [#90](https://github.com/4IRL/chores4irl/issues/90) |
 | F17 | Off-Cloudflare D1 backup export (scheduled) | (gap vs CR backups) | E · Ops | S | — | [#91](https://github.com/4IRL/chores4irl/issues/91) |
-| F18 | Realtime household doorbell (Durable Object + hibernatable WebSocket) | CR-#21 (stage 2) | D · Sync & recovery | L | F3 | [#92](https://github.com/4IRL/chores4irl/issues/92) |
 
-**Tally:** bugs 4 · features 26 · total **30 points**.
+**Tally:** bugs 4 · features 23 · total **27 points**.
 
 **Focus path:** B1 → B2 → B3 → B4, then F2 → F7 → F8 → F9 → F10. The bugs come first, then the
 migration safety net, then the field removal and the sort it unblocks. F1 and F3–F6 are
@@ -60,7 +60,7 @@ independent quick wins and can be interleaved after the bugs.
 - **B · Form & feedback:** add-mode default and the toast.
 - **S · Status & sort:** CR-#32 → CR-F4 → CR-F16 → CR-F17 lineage.
 - **C · List UX:** search, clear-✕, deck, scroll chrome, swipe.
-- **D · Sync & recovery:** cross-device freshness, undo and redo.
+- **D · Sync & recovery:** cross-device freshness (F3), undo and redo.
 - **E · Ops:** deploy safety and backups.
 
 ## Not ported (decided)
