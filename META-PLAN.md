@@ -1,6 +1,6 @@
 # META-PLAN — folding chores-reaper features into chores4irl
 
-> **What this page is.** The planning index for bringing the features the Raspberry Pi kiosk app (`rehankalu/chores-reaper`) gained after the two apps diverged into this Cloudflare app. It holds **effort, order, dependencies and decisions**. Each item's **spec lives in its GitHub issue** (labelled `fold`). Planning lives here, not in the repo.
+> **What this page is.** The planning index for bringing the features the Raspberry Pi kiosk app (`rehankalu/chores-reaper`) gained after the two apps diverged into this Cloudflare app. It holds **effort, order, dependencies and decisions**. Each item's **spec lives in its GitHub issue** (labelled [`fold`](https://github.com/4IRL/chores4irl/issues?q=label%3Afold)). Planning lives here, not in the repo.
 >
 > **Created:** 2026-10-16 · baseline **chores4irl** @ `fddd58e`, **chores-reaper** @ `479b729`
 >
@@ -26,28 +26,28 @@ Effort: S=1 · M=2 · L=3. The ID order is the implementation order. ★ marks t
 
 | ID | Item | Source | Track | Effort | Depends on | Issue |
 |---|---|---|---|---|---|---|
-| ★B1 | Add/edit form dates are off by one day for households west of UTC | CR-F21 (date fix) | A · Bugs | S | — | — |
-| B2 | Chore bar fills are opaque (dead Tailwind v3 `bg-opacity-50`) | CR-#32 | A · Bugs | S | — | — |
-| B3 | Chore bars turn red on the due date instead of after it | CR-#32 | A · Bugs | S | — | — |
-| B4 | Failed chore edits (non-409) are swallowed silently | (chores4irl-only) | A · Bugs | S | — | — |
-| F1 | Last Completed defaults to today in add mode | CR-F21 (defaults) | B · Form & feedback | S | B1 | — |
-| F2 | Apply D1 migrations in CI before Worker deploy | (gap vs CR boot migration) | E · Ops | S | — | — |
-| F3 | Live refresh: re-pull on visible/focus + slow poll while visible | CR-#21 (stage 1) | D · Sync & recovery | S | — | — |
-| F4 | Chore-name search filter | CR-#25 | C · List UX | S | — | — |
-| F5 | Clear-✕ on free-text inputs | CR-F14 | C · List UX | S | F4 (soft) | — |
-| F6 | Feedback toast (success / error, one at a time) | CR-F21 (toast) | B · Form & feedback | M | B4 | — |
-| F7 | Remove Details and Long-term task fields (D1 migration) | CR-F4 | S · Status & sort | M | F2 | — |
-| F8 | Status-bucketed quota sort + Urgency weighting | CR-F16 (algorithm) | S · Status & sort | M | B2, B3, F7 | — |
-| F9 | Status-count strip (done today / due soon / overdue) | CR-F17 | S · Status & sort | S | F8; F4 (soft) | — |
-| F10 | Stable list order: re-sort only on load / midnight / household switch | CR-F16 (behaviour) | S · Status & sort | M | F8 | — |
-| F11 | Undo last complete / edit / delete | CR-F11 (unbuilt) | D · Sync & recovery | M | F6 | — |
-| F12 | Redo | CR-F12 (unbuilt) | D · Sync & recovery | S | F11 | — |
-| F13 | Frosted sticky bottom Add-Chore deck | CR-F5 | C · List UX | M | — | — |
-| F14 | Floating scroll-to-top button (window scroll) | CR-F18 | C · List UX | S | F13 (offset) | — |
-| F15 | `scrollbar-none` utility + hide native bars on modal cards | CR-F22 (subset) | C · List UX | S | — | — |
-| F16 | Android swipe style: threshold as a fraction of bar width | CR-#23 (part) | C · List UX | S | — | — |
-| F17 | Off-Cloudflare D1 backup export (scheduled) | (gap vs CR backups) | E · Ops | S | — | — |
-| F18 | Realtime household doorbell (Durable Object + hibernatable WebSocket) | CR-#21 (stage 2) | D · Sync & recovery | L | F3 | — |
+| ★B1 | Add/edit form dates are off by one day for households west of UTC | CR-F21 (date fix) | A · Bugs | S | — | [#71](https://github.com/4IRL/chores4irl/issues/71) |
+| B2 | Chore bar fills are opaque (dead Tailwind v3 `bg-opacity-50`) | CR-#32 | A · Bugs | S | — | [#72](https://github.com/4IRL/chores4irl/issues/72) |
+| B3 | Chore bars turn red on the due date instead of after it | CR-#32 | A · Bugs | S | — | [#73](https://github.com/4IRL/chores4irl/issues/73) |
+| B4 | Failed chore edits (non-409) are swallowed silently | (chores4irl-only) | A · Bugs | S | — | [#74](https://github.com/4IRL/chores4irl/issues/74) |
+| F1 | Last Completed defaults to today in add mode | CR-F21 (defaults) | B · Form & feedback | S | B1 | [#75](https://github.com/4IRL/chores4irl/issues/75) |
+| F2 | Apply D1 migrations in CI before Worker deploy | (gap vs CR boot migration) | E · Ops | S | — | [#76](https://github.com/4IRL/chores4irl/issues/76) |
+| F3 | Live refresh: re-pull on visible/focus + slow poll while visible | CR-#21 (stage 1) | D · Sync & recovery | S | — | [#77](https://github.com/4IRL/chores4irl/issues/77) |
+| F4 | Chore-name search filter | CR-#25 | C · List UX | S | — | [#78](https://github.com/4IRL/chores4irl/issues/78) |
+| F5 | Clear-✕ on free-text inputs | CR-F14 | C · List UX | S | F4 (soft) | [#79](https://github.com/4IRL/chores4irl/issues/79) |
+| F6 | Feedback toast (success / error, one at a time) | CR-F21 (toast) | B · Form & feedback | M | B4 | [#80](https://github.com/4IRL/chores4irl/issues/80) |
+| F7 | Remove Details and Long-term task fields (D1 migration) | CR-F4 | S · Status & sort | M | F2 | [#81](https://github.com/4IRL/chores4irl/issues/81) |
+| F8 | Status-bucketed quota sort + Urgency weighting | CR-F16 (algorithm) | S · Status & sort | M | B2, B3, F7 | [#82](https://github.com/4IRL/chores4irl/issues/82) |
+| F9 | Status-count strip (done today / due soon / overdue) | CR-F17 | S · Status & sort | S | F8; F4 (soft) | [#83](https://github.com/4IRL/chores4irl/issues/83) |
+| F10 | Stable list order: re-sort only on load / midnight / household switch | CR-F16 (behaviour) | S · Status & sort | M | F8 | [#84](https://github.com/4IRL/chores4irl/issues/84) |
+| F11 | Undo last complete / edit / delete | CR-F11 (unbuilt) | D · Sync & recovery | M | F6 | [#85](https://github.com/4IRL/chores4irl/issues/85) |
+| F12 | Redo | CR-F12 (unbuilt) | D · Sync & recovery | S | F11 | [#86](https://github.com/4IRL/chores4irl/issues/86) |
+| F13 | Frosted sticky bottom Add-Chore deck | CR-F5 | C · List UX | M | — | [#87](https://github.com/4IRL/chores4irl/issues/87) |
+| F14 | Floating scroll-to-top button (window scroll) | CR-F18 | C · List UX | S | F13 (offset) | [#88](https://github.com/4IRL/chores4irl/issues/88) |
+| F15 | `scrollbar-none` utility + hide native bars on modal cards | CR-F22 (subset) | C · List UX | S | — | [#89](https://github.com/4IRL/chores4irl/issues/89) |
+| F16 | Android swipe style: threshold as a fraction of bar width | CR-#23 (part) | C · List UX | S | — | [#90](https://github.com/4IRL/chores4irl/issues/90) |
+| F17 | Off-Cloudflare D1 backup export (scheduled) | (gap vs CR backups) | E · Ops | S | — | [#91](https://github.com/4IRL/chores4irl/issues/91) |
+| F18 | Realtime household doorbell (Durable Object + hibernatable WebSocket) | CR-#21 (stage 2) | D · Sync & recovery | L | F3 | [#92](https://github.com/4IRL/chores4irl/issues/92) |
 
 **Tally:** bugs 4 · features 26 · total **30 points**.
 
