@@ -63,6 +63,30 @@ independent quick wins and can be interleaved after the bugs.
 - **D · Sync & recovery:** cross-device freshness (F3), undo and redo.
 - **E · Ops:** deploy safety and backups.
 
+## Schedule (suggested, 2026-10-16)
+
+Mirrored on the [project board](https://github.com/orgs/4IRL/projects/2) Roadmap view through the `Start date`, `Target date`, `Days` and `Lane` fields. Durations are working days: S = 1, M = 2. That pace matches chores-reaper, which shipped about one feature per day including review and PR.
+
+- **Lane 1 · main path** runs bugs B1–B4 in turn, then the status-and-sort chain and undo/redo.
+- **Lane 2 · worktree** runs in parallel in its own git worktree (`scripts/worktree.mjs` gives it its own ports and local D1). It holds items that don't touch the same files as Lane 1 on the same days.
+
+| Week of | Lane 1 · main path | Lane 2 · worktree |
+|---|---|---|
+| Oct 19 | B1 · B2 · B3 · B4 · F1 | F2 (CI) · F17 (backup) · F15 (CSS) · F16 (Android swipe) · F4 (search) |
+| Oct 26 | F7 (Mon–Tue) · F8 (Wed–Thu) · F9 (Fri) | F3 (Mon) · F6 (Tue–Wed) · F5 (Thu) · F13 (Fri→) |
+| Nov 2 | F10 (Mon–Tue) · F11 (Wed–Thu) · F12 (Fri) | F13 (→Mon) · F14 (Tue) |
+
+**Why the lanes are split this way**
+- F2 runs first in Lane 2 because F7's migration needs it.
+- Lane 2 stays on CI, CSS and other isolated work until B4 lands. Then it takes the `ChoresView` features.
+- F5 waits for F7, so it doesn't add a clear-✕ to the Details field that F7 removes.
+- **Overlap to watch:**
+  - **F9 and F13:** both edit `ChoresView` layout, at the top and bottom of the list.
+  - **F10 and F14:** F10 changes sort state and F14 adds the scroll button.
+
+  Merge Lane 1 first and rebase Lane 2.
+- Done by about 2026-11-06, with 15 working days on the critical path (Lane 1).
+
 ## Not ported (decided)
 
 | Source | Why |
