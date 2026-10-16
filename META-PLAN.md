@@ -1,0 +1,73 @@
+# META-PLAN — folding chores-reaper features into chores4irl
+
+> **What this page is.** The planning index for bringing the features the Raspberry Pi kiosk app (`rehankalu/chores-reaper`) gained after the two apps diverged into this Cloudflare app. It holds **effort, order, dependencies and decisions**. Each item's **spec lives in its GitHub issue** (labelled `fold`). Planning lives here, not in the repo.
+>
+> **Created:** 2026-10-16 · baseline **chores4irl** @ `fddd58e`, **chores-reaper** @ `479b729`
+>
+> **IDs.** `B#` are bugs and `F#` are features, both chores4irl IDs numbered in implementation order. Bugs are fixed in turn, before any feature. `CR-F#` and `CR-#nn` are chores-reaper F-IDs and PR numbers, cited only to show where an item came from.
+>
+> **Architecture rule.** Keep chores4irl's architecture: Workers + Hono, D1, Pages, Access, multi-household scoping, the offline outbox, and document scroll on phones. Every port is adapted to it, never copied.
+
+## Divergence
+
+chores4irl's first commit `37cb116` (2026-07-03) was seeded from chores-reaper `42040cc` (CR-#21, 2026-06-30). Its SSE frontend was deliberately dropped at the seed, because Worker isolates have no shared in-process emitter. Every chores-reaper feature merged after that point was assessed against this app, along with its unbuilt undo/redo backlog.
+
+## Decisions (2026-10-16)
+
+- **F10 stable order:** retained. On phones the list stays put until midnight.
+- **F16 swipe threshold:** applies only to the *Settings › Chore swipe style › Android* mode.
+- **F11 undo / F12 redo:** folded in as features.
+- **Bugs B1–B4:** each gets its own issue and is fixed in turn, before features.
+- **Kiosk work:** the wall-display work (kiosk shell, screen blank, touch lock, how the Pi displays the app) is out of scope for this plan and tracked elsewhere.
+
+## Item list
+
+Effort: S=1 · M=2 · L=3. The ID order is the implementation order. ★ marks the focus.
+
+| ID | Item | Source | Track | Effort | Depends on | Issue |
+|---|---|---|---|---|---|---|
+| ★B1 | Add/edit form dates are off by one day for households west of UTC | CR-F21 (date fix) | A · Bugs | S | — | — |
+| B2 | Chore bar fills are opaque (dead Tailwind v3 `bg-opacity-50`) | CR-#32 | A · Bugs | S | — | — |
+| B3 | Chore bars turn red on the due date instead of after it | CR-#32 | A · Bugs | S | — | — |
+| B4 | Failed chore edits (non-409) are swallowed silently | (chores4irl-only) | A · Bugs | S | — | — |
+| F1 | Last Completed defaults to today in add mode | CR-F21 (defaults) | B · Form & feedback | S | B1 | — |
+| F2 | Apply D1 migrations in CI before Worker deploy | (gap vs CR boot migration) | E · Ops | S | — | — |
+| F3 | Live refresh: re-pull on visible/focus + slow poll while visible | CR-#21 (stage 1) | D · Sync & recovery | S | — | — |
+| F4 | Chore-name search filter | CR-#25 | C · List UX | S | — | — |
+| F5 | Clear-✕ on free-text inputs | CR-F14 | C · List UX | S | F4 (soft) | — |
+| F6 | Feedback toast (success / error, one at a time) | CR-F21 (toast) | B · Form & feedback | M | B4 | — |
+| F7 | Remove Details and Long-term task fields (D1 migration) | CR-F4 | S · Status & sort | M | F2 | — |
+| F8 | Status-bucketed quota sort + Urgency weighting | CR-F16 (algorithm) | S · Status & sort | M | B2, B3, F7 | — |
+| F9 | Status-count strip (done today / due soon / overdue) | CR-F17 | S · Status & sort | S | F8; F4 (soft) | — |
+| F10 | Stable list order: re-sort only on load / midnight / household switch | CR-F16 (behaviour) | S · Status & sort | M | F8 | — |
+| F11 | Undo last complete / edit / delete | CR-F11 (unbuilt) | D · Sync & recovery | M | F6 | — |
+| F12 | Redo | CR-F12 (unbuilt) | D · Sync & recovery | S | F11 | — |
+| F13 | Frosted sticky bottom Add-Chore deck | CR-F5 | C · List UX | M | — | — |
+| F14 | Floating scroll-to-top button (window scroll) | CR-F18 | C · List UX | S | F13 (offset) | — |
+| F15 | `scrollbar-none` utility + hide native bars on modal cards | CR-F22 (subset) | C · List UX | S | — | — |
+| F16 | Android swipe style: threshold as a fraction of bar width | CR-#23 (part) | C · List UX | S | — | — |
+| F17 | Off-Cloudflare D1 backup export (scheduled) | (gap vs CR backups) | E · Ops | S | — | — |
+| F18 | Realtime household doorbell (Durable Object + hibernatable WebSocket) | CR-#21 (stage 2) | D · Sync & recovery | L | F3 | — |
+
+**Tally:** bugs 4 · features 26 · total **30 points**.
+
+**Focus path:** B1 → B2 → B3 → B4, then F2 → F7 → F8 → F9 → F10. The bugs come first, then the
+migration safety net, then the field removal and the sort it unblocks. F1 and F3–F6 are
+independent quick wins and can be interleaved after the bugs.
+
+### Tracks
+- **A · Bugs:** defects chores4irl ships today. Fixed in turn, before features.
+- **B · Form & feedback:** add-mode default and the toast.
+- **S · Status & sort:** CR-#32 → CR-F4 → CR-F16 → CR-F17 lineage.
+- **C · List UX:** search, clear-✕, deck, scroll chrome, swipe.
+- **D · Sync & recovery:** cross-device freshness, undo and redo.
+- **E · Ops:** deploy safety and backups.
+
+## Not ported (decided)
+
+| Source | Why |
+|---|---|
+| CR-#24 room datalist (+ its mobile follow-up) | Rooms here are managed D1 entities chosen by native `<select>`, which is already correct on phones. |
+| CR-F22 overlay thumb + full-bleed | Phones already draw fading overlay scrollbars. Only the CSS subset (F15) is worth taking. |
+| CR-#23 direction swap + progressive reveal | This app's per-user `android` swipe style already does this. Only the threshold (F16) remains. |
+| CR-F6 `c4i.local` hostname | Pi host config. This app is on `chores.4irl.app`. |
