@@ -33,7 +33,7 @@ Effort: S=1 · M=2 · L=3. The ID order is the implementation order. ★ marks t
 | B4 | Failed chore edits (non-409) are swallowed silently | (chores4irl-only) | A · Bugs | S | — | [#74](https://github.com/4IRL/chores4irl/issues/74) |
 | F1 | Last Completed defaults to today in add mode | CR-F21 (defaults) | B · Form & feedback | S | B1 | [#75](https://github.com/4IRL/chores4irl/issues/75) |
 | F2 | Apply D1 migrations in CI before Worker deploy | (gap vs CR boot migration) | E · Ops | S | — | [#76](https://github.com/4IRL/chores4irl/issues/76) |
-| F3 | Live refresh: re-pull on visible/focus + slow poll while visible | CR-#21 (stage 1) | D · Sync & recovery | S | — | [#77](https://github.com/4IRL/chores4irl/issues/77) |
+| F3 | Live refresh: re-pull on visible/focus + slow poll while visible | CR-#21 (stage 1) | D · Sync & recovery | S | — | [#77](https://github.com/4IRL/chores4irl/issues/77) · shipped in [#126](https://github.com/4IRL/chores4irl/pull/126) |
 | F4 | Chore-name search filter | CR-#25 | C · List UX | S | — | [#78](https://github.com/4IRL/chores4irl/issues/78) |
 | F5 | Clear-✕ on free-text inputs | CR-F14 | C · List UX | S | F4 (soft) | [#79](https://github.com/4IRL/chores4irl/issues/79) |
 | F6 | Feedback toast (success / error, one at a time) | CR-F21 (toast) | B · Form & feedback | M | B4 | [#80](https://github.com/4IRL/chores4irl/issues/80) |
